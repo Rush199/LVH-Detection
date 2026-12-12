@@ -1,22 +1,15 @@
 # 🫀 LVH Detection from Chest X-Rays
 
-This Streamlit app detects **Left Ventricular Hypertrophy (LVH)** on chest X-ray images and uses Grad-CAM to highlight the regions influencing the prediction. Upload an image to see the model's classification and attention map side by side.
+**Co-developer and repository maintainer** · [@Rush199](https://github.com/Rush199)
 
----
-
-## 🌐 Live Demo
-
-<a href="https://lvh-gradio.streamlit.app/" target="_blank">
-  <img src="https://img.shields.io/badge/LVH%20Detector-Open%20App-1F75FE?style=for-the-badge&logo=google-chrome&logoColor=white" alt="LVH Demo">
-</a>
-
+This fourth-year project uses a ResNet-18 model to classify chest X-rays as **LVH** (left ventricular hypertrophy) or **No LVH**. The Streamlit app displays the X-ray alongside a Grad-CAM heatmap that highlights regions influencing the prediction.
 
 ---
 ## 🚀 Quickstart (Streamlit)
 
 ```bash
-git clone https://github.com/Beyonder016/lvh-gradio.git
-cd lvh-gradio
+git clone https://github.com/Rush199/LVH-Detection.git
+cd LVH-Detection
 pip install -r requirements.txt
 streamlit run app_streamlit.py
 ```
@@ -25,15 +18,9 @@ When the app starts, open the provided local URL to upload an image and view the
 
 ---
 
-## 📦 Pretrained Models
+## 📦 Model weights
 
-Download the latest pretrained weights from the **[Releases Page](https://github.com/Beyonder016/lvh-gradio/releases)**.
-
-Available model file:
-
-- `resnet18_balanced.pth` (place the downloaded `.pth` or `.pt` file at the project root or in the `model/` directory)
-
-> The app will automatically load `lvh_model_f1_balanced.pt` if present locally, otherwise it falls back to downloading `model.pt` from the Hugging Face repository `Beyonder016/lvh-detector`.
+Streamlit first looks for `lvh_model_f1_balanced.pt` in the project root. If the file is missing or contains only a Git LFS pointer, the app downloads [the trained weights from Hugging Face](https://huggingface.co/Beyonder016/lvh-detector/blob/main/model.pt). The Gradio demo uses the same download.
 
 ---
 
@@ -65,6 +52,6 @@ Download any image and upload it in the Streamlit interface to see predictions a
 
 ---
 
-## 🙌 Author
+## 🙌 Project team
 
-Made with ❤️ by [@Beyonder016](https://github.com/Beyonder016)
+[@Rush199](https://github.com/Rush199) and [@Beyonder016](https://github.com/Beyonder016) developed this project together in their fourth year.

@@ -91,7 +91,11 @@ interface = gr.Interface(
         gr.Textbox(label="Prediction")
     ],
     title="LVH Detection Demo",
-    description="Upload a chest X-ray to predict Left Ventricular Hypertrophy"
+    description=(
+        "Co-developed and maintained by [@Rush199](https://github.com/Rush199) "
+        "· [View on GitHub](https://github.com/Rush199/LVH-Detection)\n\n"
+        "Upload a chest X-ray to predict Left Ventricular Hypertrophy"
+    ),
 )
 
 if __name__ == "__main__":

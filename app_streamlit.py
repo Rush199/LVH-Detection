@@ -229,6 +229,10 @@ def overlay_heatmap(original: Image.Image, heatmap: np.ndarray) -> Image.Image:
 # --- Streamlit app content -------------------------------------------------
 
 st.title("💓 LVH Detection from Chest X-Ray")
+st.caption(
+    "Co-developed and maintained by [@Rush199](https://github.com/Rush199) "
+    "· [View on GitHub](https://github.com/Rush199/LVH-Detection)"
+)
 st.markdown(
     "Upload a chest X-ray image to detect **Left Ventricular Hypertrophy (LVH)** "
     "and visualize where the model is focusing using **Grad-CAM**."
