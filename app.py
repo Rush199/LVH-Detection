@@ -1,10 +1,11 @@
+from pathlib import Path
+
 import gradio as gr
 import torch
 import torchvision.transforms as T
 import torch.nn.functional as F
 import numpy as np
 from PIL import Image
-from huggingface_hub import hf_hub_download
 import matplotlib.pyplot as plt
 import torchvision.models as models
 
@@ -14,10 +15,10 @@ def get_model():
     model.fc = torch.nn.Linear(model.fc.in_features, 1)
     return model
 
-model_path = hf_hub_download(repo_id="Beyonder016/lvh-detector", filename="model.pt")
+model_path = Path(__file__).with_name("lvh_model_f1_balanced.pt")
 model = get_model()
 
-checkpoint = torch.load(model_path, map_location="cpu")
+checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
 if "model" in checkpoint:
     raw_state_dict = checkpoint["model"]
 else:

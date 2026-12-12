@@ -6,7 +6,6 @@ import matplotlib.cm as cm
 import numpy as np
 import streamlit as st
 import torch
-from huggingface_hub import hf_hub_download
 from PIL import Image
 from torchvision import models, transforms
 
@@ -117,9 +116,7 @@ st.markdown(
 
 
 # --- Model utilities -------------------------------------------------------
-REPO_ID = "Beyonder016/lvh-detector"
-WEIGHTS_FILENAME = "model.pt"
-LOCAL_WEIGHTS = Path("lvh_model_f1_balanced.pt")
+LOCAL_WEIGHTS = Path(__file__).with_name("lvh_model_f1_balanced.pt")
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -131,34 +128,15 @@ def build_model() -> torch.nn.Module:
     return model.to(device)
 
 
-def load_weights(model: torch.nn.Module, weight_path: Path) -> torch.nn.Module:
-    checkpoint = torch.load(weight_path, map_location=device, weights_only=False)
-    state_dict = checkpoint.get("model", checkpoint.get("model_state_dict", checkpoint))
-    cleaned_state = {k.replace("model.", "").replace("module.", ""): v for k, v in state_dict.items()}
-    model.load_state_dict(cleaned_state, strict=False)
-    model.eval()
-    return model
-
-
 @st.cache_resource
 def load_model() -> torch.nn.Module:
     model = build_model()
-    load_errors: list[str] = []
-
-    if LOCAL_WEIGHTS.exists():
-        try:
-            return load_weights(model, LOCAL_WEIGHTS)
-        except Exception as exc:  # noqa: BLE001
-            load_errors.append(f"Local weights failed: {exc}")
-            st.warning("Local weights could not be loaded, falling back to Hugging Face Hub.")
-
-    try:
-        hub_path = hf_hub_download(repo_id=REPO_ID, filename=WEIGHTS_FILENAME)
-        return load_weights(model, Path(hub_path))
-    except Exception as exc:  # noqa: BLE001
-        load_errors.append(str(exc))
-        joined = "\n".join(load_errors)
-        raise RuntimeError(f"Unable to load model weights. Details:\n{joined}") from exc
+    checkpoint = torch.load(LOCAL_WEIGHTS, map_location=device, weights_only=True)
+    state_dict = checkpoint.get("model", checkpoint.get("model_state_dict", checkpoint))
+    cleaned_state = {k.replace("model.", "").replace("module.", ""): v for k, v in state_dict.items()}
+    model.load_state_dict(cleaned_state)
+    model.eval()
+    return model
 
 
 transform = transforms.Compose(

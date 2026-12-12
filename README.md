@@ -2,9 +2,18 @@
 
 **Co-developer and repository maintainer** · [@Rush199](https://github.com/Rush199)
 
-This fourth-year project uses a ResNet-18 model to classify chest X-rays as **LVH** (left ventricular hypertrophy) or **No LVH**. The Streamlit app displays the X-ray alongside a Grad-CAM heatmap that highlights regions influencing the prediction.
+This fourth-year team project uses a ResNet-18 model to classify chest X-rays as **LVH** (left ventricular hypertrophy) or **No LVH**. A Grad-CAM heatmap highlights regions that influenced the prediction.
+
+## 🌐 Live Demo
+
+[![View Demo](https://img.shields.io/badge/View_Demo-1F75FE?style=for-the-badge&logo=streamlit&logoColor=white)](https://lvh-gradio.streamlit.app/?embed=true)
+
+Open the demo and upload a PNG or JPG chest X-ray. The model shows its prediction automatically. Select **Generate Grad-CAM Heatmap** to see the highlighted regions alongside the original image.
+
+Use only de-identified images you have permission to share with the hosted demo. This student project is for educational use only.
 
 ---
+
 ## 🚀 Quickstart (Streamlit)
 
 ```bash
@@ -20,7 +29,7 @@ When the app starts, open the provided local URL to upload an image and view the
 
 ## 📦 Model weights
 
-Streamlit first looks for `lvh_model_f1_balanced.pt` in the project root. If the file is missing or contains only a Git LFS pointer, the app downloads [the trained weights from Hugging Face](https://huggingface.co/Beyonder016/lvh-detector/blob/main/model.pt). The Gradio demo uses the same download.
+Both Streamlit and Gradio load [`lvh_model_f1_balanced.pt`](lvh_model_f1_balanced.pt) directly from this repository. The weights are included when you clone the project.
 
 ---
 
@@ -48,10 +57,4 @@ Download any image and upload it in the Streamlit interface to see predictions a
 - PyTorch & torchvision
 - Grad-CAM (model explainability)
 - Streamlit (interactive web UI)
-- Hugging Face Hub (model weights hosting)
-
----
-
-## 🙌 Project team
-
-[@Rush199](https://github.com/Rush199) and [@Beyonder016](https://github.com/Beyonder016) developed this project together in their fourth year.
+- Gradio (alternative demo)
